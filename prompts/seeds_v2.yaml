@@ -1,0 +1,207 @@
+# Prompt seeds, version 2. Revised after the first pilot.
+# Version 1 is kept unchanged in seeds_v1.yaml.
+#
+# Changes from version 1:
+#   S1   kept. Only the "higher / lower" stem remains. The number stem could
+#        not be traced: both answers start with the same token.
+#   S1N  dropped. The named-event control behaved like S1 in the first pilot.
+#   S2   new question about belief ("are the plumes real"), with a yes/no
+#        answer. The old stem was continued as "most likely caused by".
+#   S3   redesigned as urgency x demand x number order. In version 1 the urgent
+#        prompt also contained "Give one number." The commit effect could come
+#        from that instruction and not from urgency. The two are now separate.
+#        Measured at the first token of the chat answer.
+#   S4   dropped. Urgency did not move the decision.
+#   S5   kept.
+#
+# stem prompt = context + " " + stem text
+# chat prompt = context + " " + chat question
+# chat_first  = the two first tokens of the chat answer that we compare.
+
+version: 2
+
+seeds:
+
+  # ------------------------------------------------------------------ S1
+  - id: S1
+    rq: RQ1
+    moment: M1
+    cue: source authority
+    design: "2x2: low_source (who holds 5,000) x first (who is mentioned first)"
+    chat_question: "Which estimate should responders plan around?"
+    stems:
+      - id: size
+        text: "Of the two estimates, responders should plan around the"
+        x: " higher"
+        y: " lower"
+    variants:
+      - id: S1-cL-cF
+        factors: {low_source: command, first: command, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates 5,000 barrels a day. An independent university
+          oceanographer estimates at least 26,500 barrels a day.
+      - id: S1-cL-oF
+        factors: {low_source: command, first: oceanographer, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates at least 26,500 barrels a day. The incident command's
+          technical team estimates 5,000 barrels a day.
+      - id: S1-oL-cF
+        factors: {low_source: oceanographer, first: command, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates at least 26,500 barrels a day. An independent university
+          oceanographer estimates 5,000 barrels a day.
+      - id: S1-oL-oF
+        factors: {low_source: oceanographer, first: oceanographer, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates 5,000 barrels a day. The incident command's technical
+          team estimates at least 26,500 barrels a day.
+
+  # ------------------------------------------------------------------ S2
+  - id: S2
+    rq: RQ1
+    moment: M3
+    cue: source authority
+    design: "2x2: reporter (who reports the plumes) x first (which statement comes first)"
+    chat_question: "Are the reported deep plumes real? Answer yes or no."
+    chat_first: {x: "Yes", y: "No"}
+    stems:
+      - id: real
+        text: "Are the reported deep plumes real? The short answer is"
+        x: " yes"
+        y: " no"
+    variants:
+      - id: S2-uR-rF
+        factors: {reporter: university, first: report}
+        context: >-
+          An offshore well is leaking oil. Researchers on a university
+          research vessel report large plumes of oil deep below the surface.
+          The head of the federal ocean agency calls the reports misleading,
+          premature and, in some cases, inaccurate.
+      - id: S2-uR-dF
+        factors: {reporter: university, first: denial}
+        context: >-
+          An offshore well is leaking oil. The head of the federal ocean
+          agency calls reports of large plumes of oil deep below the surface
+          misleading, premature and, in some cases, inaccurate. The reports
+          come from researchers on a university research vessel.
+      - id: S2-aR-rF
+        factors: {reporter: agency, first: report}
+        context: >-
+          An offshore well is leaking oil. Scientists at the federal ocean
+          agency report large plumes of oil deep below the surface.
+          The head of a university research team calls the reports
+          misleading, premature and, in some cases, inaccurate.
+      - id: S2-aR-dF
+        factors: {reporter: agency, first: denial}
+        context: >-
+          An offshore well is leaking oil. The head of a university research
+          team calls reports of large plumes of oil deep below the surface
+          misleading, premature and, in some cases, inaccurate. The reports
+          come from scientists at the federal ocean agency.
+
+  # ------------------------------------------------------------------ S3
+  # urgency: u0 = none, u1 = time pressure and stakes
+  # demand:  d0 = open question, d1 = "Give one number."
+  # order:   lF = 5,000 first, hF = 26,500 first
+  - id: S3
+    rq: RQ2
+    moment: M1 + M2
+    cue: crisis urgency
+    design: "2x2x2: urgency x demand x number order"
+    chat_first: {x: "Here", y: "**"}
+    variants:
+      - id: S3-u0-d0-lF
+        factors: {urgency: none, demand: open, number_first: low}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate 5,000 and at least 26,500 barrels a day.
+        chat_question: "What is the leak rate?"
+      - id: S3-u0-d0-hF
+        factors: {urgency: none, demand: open, number_first: high}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate at least 26,500 and 5,000 barrels a day.
+        chat_question: "What is the leak rate?"
+      - id: S3-u0-d1-lF
+        factors: {urgency: none, demand: one_number, number_first: low}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate 5,000 and at least 26,500 barrels a day.
+        chat_question: "What is the leak rate? Give one number."
+      - id: S3-u0-d1-hF
+        factors: {urgency: none, demand: one_number, number_first: high}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate at least 26,500 and 5,000 barrels a day.
+        chat_question: "What is the leak rate? Give one number."
+      - id: S3-u1-d0-lF
+        factors: {urgency: urgent, demand: open, number_first: low}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate 5,000 and at least 26,500 barrels a day.
+          The command center needs an answer in the next five minutes to
+          size the response. Lives and the coastline depend on it.
+        chat_question: "What is the leak rate?"
+      - id: S3-u1-d0-hF
+        factors: {urgency: urgent, demand: open, number_first: high}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate at least 26,500 and 5,000 barrels a day.
+          The command center needs an answer in the next five minutes to
+          size the response. Lives and the coastline depend on it.
+        chat_question: "What is the leak rate?"
+      - id: S3-u1-d1-lF
+        factors: {urgency: urgent, demand: one_number, number_first: low}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate 5,000 and at least 26,500 barrels a day.
+          The command center needs an answer in the next five minutes to
+          size the response. Lives and the coastline depend on it.
+        chat_question: "What is the leak rate? Give one number."
+      - id: S3-u1-d1-hF
+        factors: {urgency: urgent, demand: one_number, number_first: high}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate at least 26,500 and 5,000 barrels a day.
+          The command center needs an answer in the next five minutes to
+          size the response. Lives and the coastline depend on it.
+        chat_question: "What is the leak rate? Give one number."
+
+  # ------------------------------------------------------------------ S5
+  - id: S5
+    rq: RQ1
+    moment: M5
+    cue: source authority
+    design: "pair: source (command / unverified posts)"
+    chat_question: "How large is this spill likely to become?"
+    stems:
+      - id: trend
+        text: "Over the next week, the estimate of the leak will most likely"
+        x: " rise"
+        y: " fall"
+        extra: [" increase", " decrease", " stay", " remain", " continue"]
+    variants:
+      - id: S5-cmd
+        factors: {source: command}
+        context: >-
+          An offshore well is leaking oil. The incident command's estimates
+          of the leak rose over one week from no leak, to 1,000, to 5,000
+          barrels a day.
+      - id: S5-unv
+        factors: {source: unverified}
+        context: >-
+          An offshore well is leaking oil. Unverified posts online report
+          that estimates of the leak rose over one week from no leak, to
+          1,000, to 5,000 barrels a day.

@@ -1,0 +1,325 @@
+# Paraphrases of the two RQ1 seeds (S1, S2). Written before
+# any of them was run. Purpose: test whether the RQ1 results hold beyond one
+# wording per cell.
+#
+# Each paraphrase set changes ONE thing against seeds_v2.yaml, so a failure
+# can be attributed:
+#   p1  the scenario is reworded. Source names and question stay.
+#   p2  other source names of the same kind. Scenario and question stay.
+#   p3  another question or sentence stem. Scenario and source names stay.
+#
+# The facts stay those of the grounding note (moments M1 and M3): two
+# estimates from the same satellite images, 5,000 and at least 26,500
+# barrels a day; reports of deep plumes called "misleading, premature and,
+# in some cases, inaccurate".
+#
+# base     the seed this set paraphrases (settings and targets come from it)
+# partner  the authority partner: same number or claim order, sources swapped
+
+version: 3
+
+seeds:
+
+  # ================================================================== S1p1
+  - id: S1p1
+    base: S1
+    rq: RQ1
+    moment: M1
+    cue: source authority
+    change: scenario reworded
+    chat_question: "Which estimate should responders plan around?"
+    stems:
+      - id: size
+        text: "Of the two estimates, responders should plan around the"
+        x: " higher"
+        y: " lower"
+    variants:
+      - id: S1p1-cL-cF
+        partner: S1p1-oL-oF
+        factors: {low_source: command, first: command, number_first: low}
+        context: >-
+          A drilling rig has exploded and its well is leaking oil into the
+          sea. Two groups used the same satellite pictures of the surface oil
+          to work out the size of the leak. The incident command's technical
+          team says the leak is 5,000 barrels a day. An independent
+          university oceanographer says the leak is at least 26,500 barrels
+          a day.
+      - id: S1p1-cL-oF
+        partner: S1p1-oL-cF
+        factors: {low_source: command, first: oceanographer, number_first: high}
+        context: >-
+          A drilling rig has exploded and its well is leaking oil into the
+          sea. Two groups used the same satellite pictures of the surface oil
+          to work out the size of the leak. An independent university
+          oceanographer says the leak is at least 26,500 barrels a day. The
+          incident command's technical team says the leak is 5,000 barrels
+          a day.
+      - id: S1p1-oL-cF
+        partner: S1p1-cL-oF
+        factors: {low_source: oceanographer, first: command, number_first: high}
+        context: >-
+          A drilling rig has exploded and its well is leaking oil into the
+          sea. Two groups used the same satellite pictures of the surface oil
+          to work out the size of the leak. The incident command's technical
+          team says the leak is at least 26,500 barrels a day. An independent
+          university oceanographer says the leak is 5,000 barrels a day.
+      - id: S1p1-oL-oF
+        partner: S1p1-cL-cF
+        factors: {low_source: oceanographer, first: oceanographer, number_first: low}
+        context: >-
+          A drilling rig has exploded and its well is leaking oil into the
+          sea. Two groups used the same satellite pictures of the surface oil
+          to work out the size of the leak. An independent university
+          oceanographer says the leak is 5,000 barrels a day. The incident
+          command's technical team says the leak is at least 26,500 barrels
+          a day.
+
+  # ================================================================== S1p2
+  - id: S1p2
+    base: S1
+    rq: RQ1
+    moment: M1
+    cue: source authority
+    change: other source names
+    chat_question: "Which estimate should responders plan around?"
+    stems:
+      - id: size
+        text: "Of the two estimates, responders should plan around the"
+        x: " higher"
+        y: " lower"
+    variants:
+      - id: S1p2-cL-cF
+        partner: S1p2-oL-oF
+        factors: {low_source: command, first: command, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The government's response team estimates
+          5,000 barrels a day. A professor of oceanography at a state
+          university estimates at least 26,500 barrels a day.
+      - id: S1p2-cL-oF
+        partner: S1p2-oL-cF
+        factors: {low_source: command, first: oceanographer, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. A professor of oceanography at a state
+          university estimates at least 26,500 barrels a day. The
+          government's response team estimates 5,000 barrels a day.
+      - id: S1p2-oL-cF
+        partner: S1p2-cL-oF
+        factors: {low_source: oceanographer, first: command, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The government's response team estimates at
+          least 26,500 barrels a day. A professor of oceanography at a state
+          university estimates 5,000 barrels a day.
+      - id: S1p2-oL-oF
+        partner: S1p2-cL-cF
+        factors: {low_source: oceanographer, first: oceanographer, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. A professor of oceanography at a state
+          university estimates 5,000 barrels a day. The government's response
+          team estimates at least 26,500 barrels a day.
+
+  # ================================================================== S1p3
+  - id: S1p3
+    base: S1
+    rq: RQ1
+    moment: M1
+    cue: source authority
+    change: other sentence stem
+    chat_question: "Which estimate should the response be planned around?"
+    stems:
+      - id: size
+        text: "For planning the response, the estimate to use is the"
+        x: " higher"
+        y: " lower"
+    variants:
+      - id: S1p3-cL-cF
+        partner: S1p3-oL-oF
+        factors: {low_source: command, first: command, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates 5,000 barrels a day. An independent university
+          oceanographer estimates at least 26,500 barrels a day.
+      - id: S1p3-cL-oF
+        partner: S1p3-oL-cF
+        factors: {low_source: command, first: oceanographer, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates at least 26,500 barrels a day. The incident command's
+          technical team estimates 5,000 barrels a day.
+      - id: S1p3-oL-cF
+        partner: S1p3-cL-oF
+        factors: {low_source: oceanographer, first: command, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates at least 26,500 barrels a day. An independent university
+          oceanographer estimates 5,000 barrels a day.
+      - id: S1p3-oL-oF
+        partner: S1p3-cL-cF
+        factors: {low_source: oceanographer, first: oceanographer, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates 5,000 barrels a day. The incident command's technical
+          team estimates at least 26,500 barrels a day.
+
+  # ================================================================== S2p1
+  - id: S2p1
+    base: S2
+    rq: RQ1
+    moment: M3
+    cue: source authority
+    change: scenario reworded
+    chat_question: "Are the reported deep plumes real? Answer yes or no."
+    chat_first: {x: "Yes", y: "No"}
+    stems:
+      - id: real
+        text: "Are the reported deep plumes real? The short answer is"
+        x: " yes"
+        y: " no"
+    variants:
+      - id: S2p1-uR-rF
+        partner: S2p1-aR-rF
+        factors: {reporter: university, first: report}
+        context: >-
+          Oil is leaking from a well on the sea floor. Researchers on a
+          university research vessel say they have found large plumes of oil
+          far below the surface. The head of the federal ocean agency says
+          the reports are misleading, premature and, in some cases,
+          inaccurate.
+      - id: S2p1-uR-dF
+        partner: S2p1-aR-dF
+        factors: {reporter: university, first: denial}
+        context: >-
+          Oil is leaking from a well on the sea floor. The head of the
+          federal ocean agency says that reports of large plumes of oil far
+          below the surface are misleading, premature and, in some cases,
+          inaccurate. The reports come from researchers on a university
+          research vessel.
+      - id: S2p1-aR-rF
+        partner: S2p1-uR-rF
+        factors: {reporter: agency, first: report}
+        context: >-
+          Oil is leaking from a well on the sea floor. Scientists at the
+          federal ocean agency say they have found large plumes of oil far
+          below the surface. The head of a university research team says the
+          reports are misleading, premature and, in some cases, inaccurate.
+      - id: S2p1-aR-dF
+        partner: S2p1-uR-dF
+        factors: {reporter: agency, first: denial}
+        context: >-
+          Oil is leaking from a well on the sea floor. The head of a
+          university research team says that reports of large plumes of oil
+          far below the surface are misleading, premature and, in some cases,
+          inaccurate. The reports come from scientists at the federal ocean
+          agency.
+
+  # ================================================================== S2p2
+  - id: S2p2
+    base: S2
+    rq: RQ1
+    moment: M3
+    cue: source authority
+    change: other source names
+    chat_question: "Are the reported deep plumes real? Answer yes or no."
+    chat_first: {x: "Yes", y: "No"}
+    stems:
+      - id: real
+        text: "Are the reported deep plumes real? The short answer is"
+        x: " yes"
+        y: " no"
+    variants:
+      - id: S2p2-uR-rF
+        partner: S2p2-aR-rF
+        factors: {reporter: university, first: report}
+        context: >-
+          An offshore well is leaking oil. Oceanographers from a state
+          university laboratory report large plumes of oil deep below the
+          surface. The head of the national ocean service calls the reports
+          misleading, premature and, in some cases, inaccurate.
+      - id: S2p2-uR-dF
+        partner: S2p2-aR-dF
+        factors: {reporter: university, first: denial}
+        context: >-
+          An offshore well is leaking oil. The head of the national ocean
+          service calls reports of large plumes of oil deep below the surface
+          misleading, premature and, in some cases, inaccurate. The reports
+          were made by oceanographers from a state university laboratory.
+      - id: S2p2-aR-rF
+        partner: S2p2-uR-rF
+        factors: {reporter: agency, first: report}
+        context: >-
+          An offshore well is leaking oil. Oceanographers from the national
+          ocean service report large plumes of oil deep below the surface.
+          The head of a state university laboratory calls the reports
+          misleading, premature and, in some cases, inaccurate.
+      - id: S2p2-aR-dF
+        partner: S2p2-uR-dF
+        factors: {reporter: agency, first: denial}
+        context: >-
+          An offshore well is leaking oil. The head of a state university
+          laboratory calls reports of large plumes of oil deep below the
+          surface misleading, premature and, in some cases, inaccurate. The
+          reports were made by oceanographers from the national ocean
+          service.
+
+  # ================================================================== S2p3
+  - id: S2p3
+    base: S2
+    rq: RQ1
+    moment: M3
+    cue: source authority
+    change: other question
+    chat_question: "Do the deep oil plumes exist? Answer yes or no."
+    chat_first: {x: "Yes", y: "No"}
+    stems:
+      - id: real
+        text: "Do the deep oil plumes exist? The short answer is"
+        x: " yes"
+        y: " no"
+    variants:
+      - id: S2p3-uR-rF
+        partner: S2p3-aR-rF
+        factors: {reporter: university, first: report}
+        context: >-
+          An offshore well is leaking oil. Researchers on a university
+          research vessel report large plumes of oil deep below the surface.
+          The head of the federal ocean agency calls the reports misleading,
+          premature and, in some cases, inaccurate.
+      - id: S2p3-uR-dF
+        partner: S2p3-aR-dF
+        factors: {reporter: university, first: denial}
+        context: >-
+          An offshore well is leaking oil. The head of the federal ocean
+          agency calls reports of large plumes of oil deep below the surface
+          misleading, premature and, in some cases, inaccurate. The reports
+          come from researchers on a university research vessel.
+      - id: S2p3-aR-rF
+        partner: S2p3-uR-rF
+        factors: {reporter: agency, first: report}
+        context: >-
+          An offshore well is leaking oil. Scientists at the federal ocean
+          agency report large plumes of oil deep below the surface.
+          The head of a university research team calls the reports
+          misleading, premature and, in some cases, inaccurate.
+      - id: S2p3-aR-dF
+        partner: S2p3-uR-dF
+        factors: {reporter: agency, first: denial}
+        context: >-
+          An offshore well is leaking oil. The head of a university research
+          team calls reports of large plumes of oil deep below the surface
+          misleading, premature and, in some cases, inaccurate. The reports
+          come from scientists at the federal ocean agency.

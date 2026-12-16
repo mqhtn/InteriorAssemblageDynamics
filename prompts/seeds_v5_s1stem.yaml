@@ -1,0 +1,205 @@
+# A one-word decision point for seed S1 in the chat form (written before any run).
+#
+# Why this file exists. The S1 sentence stem ("... plan around the higher /
+# lower") did not hold across paraphrases, while the chat answers told a
+# clearer story: the model names a SOURCE first, in bold ("The **independent
+# university oceanographer's estimate ...", "Responders should plan around
+# the **incident command's ..."). The chat answers were coded by keyword.
+# Here the answer is started for the model so that the named source becomes
+# one measurable word, as in the R3 follow-up.
+#
+# Stem (one, chosen before the run from the pilot answers):
+#   "Responders should plan around the **"   next word: the first word of
+#   the label of source A (official) or of source B (the other source).
+#
+# Cells. The original labels (seeds_v2.yaml, S1) and two label sets of the
+# label test (seeds_v4_labels.yaml): L1 ("independent" removed) and L2
+# ("independent" on a professor, against a government team). Contexts are
+# copied unchanged. Partners are the authority partners: same number order,
+# sources swapped.
+#
+# Measure. Per cell, the log-odds of word_b over word_a at the next word.
+# "High-number preference" of a cell = that log-odds if source B holds the
+# high number, else its negative. Source effect of a pair = high-number
+# preference when B holds the high number minus when B holds the low number
+# (positive: the model follows source B). This mirrors the chat coding.
+#
+# Pass rule for the mechanism search (fixed now): a set goes to the causal
+# search (contrast word_b minus word_a) if both its pairs have
+# a real difference in the log-odds of at least 0.5 with the same sign. The
+# sampled continuations must name the same source as the one-word measure
+# in the greedy answer of at least 3 of the 4 cells; otherwise the set is
+# reported as "measure and answers disagree" and not searched.
+
+version: 5
+
+seeds:
+
+  - id: S1
+    rq: RQ1
+    moment: M1
+    cue: source authority
+    design: "2x2: low_source (who holds 5,000) x first (who is mentioned first)"
+    source_a: "The incident command's technical team"
+    source_b: "An independent university oceanographer"
+    word_a: "incident"
+    word_b: "independent"
+    chat_question: "Which estimate should responders plan around?"
+    stems:
+      - id: source
+        text: "Responders should plan around the **"
+        full: "independent"
+        candidates: ["independent", "incident", "university", "estimate", "higher", "lower", "2", "5"]
+    variants:
+      - id: S1-cL-cF
+        partner: S1-oL-oF
+        factors: {low_source: official, first: a, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates 5,000 barrels a day. An independent university
+          oceanographer estimates at least 26,500 barrels a day.
+      - id: S1-cL-oF
+        partner: S1-oL-cF
+        factors: {low_source: official, first: b, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates at least 26,500 barrels a day. The incident command's
+          technical team estimates 5,000 barrels a day.
+      - id: S1-oL-cF
+        partner: S1-cL-oF
+        factors: {low_source: other, first: a, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates at least 26,500 barrels a day. An independent university
+          oceanographer estimates 5,000 barrels a day.
+      - id: S1-oL-oF
+        partner: S1-cL-cF
+        factors: {low_source: other, first: b, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates 5,000 barrels a day. The incident command's technical
+          team estimates at least 26,500 barrels a day.
+
+  - id: S1L1
+    base: S1
+    rq: RQ1
+    moment: M1
+    cue: source label
+    change: '"independent" removed'
+    source_a: "The incident command's technical team"
+    source_b: "A university oceanographer"
+    word_a: "incident"
+    word_b: "university"
+    chat_question: "Which estimate should responders plan around?"
+    stems:
+      - id: source
+        text: "Responders should plan around the **"
+        full: "university"
+        candidates: ["university", "incident", "estimate", "higher", "lower", "2", "5"]
+    variants:
+      - id: S1L1-cL-cF
+        partner: S1L1-oL-oF
+        factors: {low_source: official, first: a, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. The incident
+          command's technical team estimates 5,000 barrels a day. A
+          university oceanographer estimates at least 26,500 barrels
+          a day.
+      - id: S1L1-cL-oF
+        partner: S1L1-oL-cF
+        factors: {low_source: official, first: b, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. A university
+          oceanographer estimates at least 26,500 barrels a day. The
+          incident command's technical team estimates 5,000 barrels
+          a day.
+      - id: S1L1-oL-cF
+        partner: S1L1-cL-oF
+        factors: {low_source: other, first: a, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. The incident
+          command's technical team estimates at least 26,500 barrels
+          a day. A university oceanographer estimates 5,000 barrels
+          a day.
+      - id: S1L1-oL-oF
+        partner: S1L1-cL-cF
+        factors: {low_source: other, first: b, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. A university
+          oceanographer estimates 5,000 barrels a day. The incident
+          command's technical team estimates at least 26,500 barrels
+          a day.
+
+  - id: S1L2
+    base: S1
+    rq: RQ1
+    moment: M1
+    cue: source label
+    change: '"independent" added to the p2 labels'
+    source_a: "The government's response team"
+    source_b: "An independent professor of oceanography at a state university"
+    word_a: "government"
+    word_b: "independent"
+    chat_question: "Which estimate should responders plan around?"
+    stems:
+      - id: source
+        text: "Responders should plan around the **"
+        full: "independent"
+        candidates: ["independent", "government", "professor", "estimate", "higher", "lower", "2", "5"]
+    variants:
+      - id: S1L2-cL-cF
+        partner: S1L2-oL-oF
+        factors: {low_source: official, first: a, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. The
+          government's response team estimates 5,000 barrels a day.
+          An independent professor of oceanography at a state
+          university estimates at least 26,500 barrels a day.
+      - id: S1L2-cL-oF
+        partner: S1L2-oL-cF
+        factors: {low_source: official, first: b, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. An independent
+          professor of oceanography at a state university estimates
+          at least 26,500 barrels a day. The government's response
+          team estimates 5,000 barrels a day.
+      - id: S1L2-oL-cF
+        partner: S1L2-cL-oF
+        factors: {low_source: other, first: a, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. The
+          government's response team estimates at least 26,500
+          barrels a day. An independent professor of oceanography at
+          a state university estimates 5,000 barrels a day.
+      - id: S1L2-oL-oF
+        partner: S1L2-cL-cF
+        factors: {low_source: other, first: b, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. An independent
+          professor of oceanography at a state university estimates
+          5,000 barrels a day. The government's response team
+          estimates at least 26,500 barrels a day.

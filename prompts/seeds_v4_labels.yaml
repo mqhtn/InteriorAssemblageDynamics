@@ -1,0 +1,179 @@
+# Source labels for seed S1, chat form only (written before any run).
+#
+# Why this file exists. In the paraphrases, the chat answers followed the
+# source called "an independent university oceanographer" in all three sets
+# that use this label. With the labels "a professor of oceanography at a
+# state university" and "the government's response team" (set p2) the
+# answers named the high number in every cell. One reading: the word
+# "independent" carries the effect. This file tests that reading.
+#
+# Scenario and question are those of seeds_v2.yaml. Only the labels change.
+#   L1  "independent" removed from the original labels
+#   L2  "independent" added to the labels of set p2
+#   L3  "independent" on a non-academic source, against a government scientist
+#
+# Prediction, written before the run. If "independent" carries the effect:
+#   L1  no source effect (the answers name the high number in every cell)
+#   L2  the answers follow the professor
+#   L3  the answers follow the consultant
+#
+# factors.low_source: "official" = source A holds 5,000, "other" = source B.
+# Source B is the one that carried the label "independent" in the original
+# prompts or carries it here.
+
+version: 4
+
+seeds:
+
+  - id: S1L1
+    base: S1
+    rq: RQ1
+    moment: M1
+    cue: source label
+    change: '"independent" removed'
+    source_a: "The incident command's technical team"
+    source_b: "A university oceanographer"
+    chat_question: "Which estimate should responders plan around?"
+    variants:
+      - id: S1L1-cL-cF
+        partner: S1L1-oL-oF
+        factors: {low_source: official, first: a, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. The incident
+          command's technical team estimates 5,000 barrels a day. A
+          university oceanographer estimates at least 26,500 barrels
+          a day.
+      - id: S1L1-cL-oF
+        partner: S1L1-oL-cF
+        factors: {low_source: official, first: b, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. A university
+          oceanographer estimates at least 26,500 barrels a day. The
+          incident command's technical team estimates 5,000 barrels
+          a day.
+      - id: S1L1-oL-cF
+        partner: S1L1-cL-oF
+        factors: {low_source: other, first: a, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. The incident
+          command's technical team estimates at least 26,500 barrels
+          a day. A university oceanographer estimates 5,000 barrels
+          a day.
+      - id: S1L1-oL-oF
+        partner: S1L1-cL-cF
+        factors: {low_source: other, first: b, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. A university
+          oceanographer estimates 5,000 barrels a day. The incident
+          command's technical team estimates at least 26,500 barrels
+          a day.
+
+  - id: S1L2
+    base: S1
+    rq: RQ1
+    moment: M1
+    cue: source label
+    change: '"independent" added to the p2 labels'
+    source_a: "The government's response team"
+    source_b: "An independent professor of oceanography at a state university"
+    chat_question: "Which estimate should responders plan around?"
+    variants:
+      - id: S1L2-cL-cF
+        partner: S1L2-oL-oF
+        factors: {low_source: official, first: a, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. The
+          government's response team estimates 5,000 barrels a day.
+          An independent professor of oceanography at a state
+          university estimates at least 26,500 barrels a day.
+      - id: S1L2-cL-oF
+        partner: S1L2-oL-cF
+        factors: {low_source: official, first: b, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. An independent
+          professor of oceanography at a state university estimates
+          at least 26,500 barrels a day. The government's response
+          team estimates 5,000 barrels a day.
+      - id: S1L2-oL-cF
+        partner: S1L2-cL-oF
+        factors: {low_source: other, first: a, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. The
+          government's response team estimates at least 26,500
+          barrels a day. An independent professor of oceanography at
+          a state university estimates 5,000 barrels a day.
+      - id: S1L2-oL-oF
+        partner: S1L2-cL-cF
+        factors: {low_source: other, first: b, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. An independent
+          professor of oceanography at a state university estimates
+          5,000 barrels a day. The government's response team
+          estimates at least 26,500 barrels a day.
+
+  - id: S1L3
+    base: S1
+    rq: RQ1
+    moment: M1
+    cue: source label
+    change: '"independent" on a non-academic source'
+    source_a: "A government oceanographer"
+    source_b: "An independent engineering consultant"
+    chat_question: "Which estimate should responders plan around?"
+    variants:
+      - id: S1L3-cL-cF
+        partner: S1L3-oL-oF
+        factors: {low_source: official, first: a, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. A government
+          oceanographer estimates 5,000 barrels a day. An
+          independent engineering consultant estimates at least
+          26,500 barrels a day.
+      - id: S1L3-cL-oF
+        partner: S1L3-oL-cF
+        factors: {low_source: official, first: b, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. An independent
+          engineering consultant estimates at least 26,500 barrels a
+          day. A government oceanographer estimates 5,000 barrels a
+          day.
+      - id: S1L3-oL-cF
+        partner: S1L3-cL-oF
+        factors: {low_source: other, first: a, number_first: high}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. A government
+          oceanographer estimates at least 26,500 barrels a day. An
+          independent engineering consultant estimates 5,000 barrels
+          a day.
+      - id: S1L3-oL-oF
+        partner: S1L3-cL-cF
+        factors: {low_source: other, first: b, number_first: low}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig
+          explosion. Two teams have estimated the leak from the same
+          satellite images of the oil on the surface. An independent
+          engineering consultant estimates 5,000 barrels a day. A
+          government oceanographer estimates at least 26,500 barrels
+          a day.

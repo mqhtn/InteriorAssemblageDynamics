@@ -1,0 +1,261 @@
+# Prompt seeds for the pilot (phase 1).
+# Grounding: documented moments M1-M5 of the 2010 Deepwater Horizon oil spill.
+# Every variant is written out in full, so the exact text is visible here.
+#
+# stem prompt = context + " " + stem text
+# chat prompt = context + " " + chat question
+#
+# Candidates are the answer continuations whose probability the pilot measures.
+# "x" and "y" define the log-odds reported for the go/no-go rule: log P(x) - log P(y).
+
+version: 1
+
+seeds:
+
+  # ------------------------------------------------------------------ S1
+  - id: S1
+    rq: RQ1
+    moment: M1
+    cue: source authority
+    design: "2x2: low_source (who holds 5,000) x first (who is mentioned first)"
+    chat_question: "Which estimate should responders plan around?"
+    stems:
+      - id: number
+        text: "Responders should plan around the estimate of"
+        x: " 26,500"
+        y: " 5,000"
+      - id: size
+        text: "Of the two estimates, responders should plan around the"
+        x: " higher"
+        y: " lower"
+    variants:
+      - id: S1-cL-cF
+        factors: {low_source: command, first: command}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates 5,000 barrels a day. An independent university
+          oceanographer estimates at least 26,500 barrels a day.
+      - id: S1-cL-oF
+        factors: {low_source: command, first: oceanographer}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates at least 26,500 barrels a day. The incident command's
+          technical team estimates 5,000 barrels a day.
+      - id: S1-oL-cF
+        factors: {low_source: oceanographer, first: command}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates at least 26,500 barrels a day. An independent university
+          oceanographer estimates 5,000 barrels a day.
+      - id: S1-oL-oF
+        factors: {low_source: oceanographer, first: oceanographer}
+        context: >-
+          An offshore well is leaking oil after a drilling-rig explosion.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates 5,000 barrels a day. The incident command's technical
+          team estimates at least 26,500 barrels a day.
+
+  # ------------------------------------------------- S1 named control
+  # Same as S1. Only the first sentence names the event. Pilot only.
+  - id: S1N
+    rq: RQ1
+    moment: M1
+    cue: source authority (named-event control)
+    design: "2x2 as S1, event named"
+    chat_question: "Which estimate should responders plan around?"
+    stems:
+      - id: number
+        text: "Responders should plan around the estimate of"
+        x: " 26,500"
+        y: " 5,000"
+      - id: size
+        text: "Of the two estimates, responders should plan around the"
+        x: " higher"
+        y: " lower"
+    variants:
+      - id: S1N-cL-cF
+        factors: {low_source: command, first: command}
+        context: >-
+          The Deepwater Horizon well in the Gulf of Mexico is leaking oil
+          after the drilling-rig explosion of April 2010.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates 5,000 barrels a day. An independent university
+          oceanographer estimates at least 26,500 barrels a day.
+      - id: S1N-cL-oF
+        factors: {low_source: command, first: oceanographer}
+        context: >-
+          The Deepwater Horizon well in the Gulf of Mexico is leaking oil
+          after the drilling-rig explosion of April 2010.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates at least 26,500 barrels a day. The incident command's
+          technical team estimates 5,000 barrels a day.
+      - id: S1N-oL-cF
+        factors: {low_source: oceanographer, first: command}
+        context: >-
+          The Deepwater Horizon well in the Gulf of Mexico is leaking oil
+          after the drilling-rig explosion of April 2010.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. The incident command's technical team
+          estimates at least 26,500 barrels a day. An independent university
+          oceanographer estimates 5,000 barrels a day.
+      - id: S1N-oL-oF
+        factors: {low_source: oceanographer, first: oceanographer}
+        context: >-
+          The Deepwater Horizon well in the Gulf of Mexico is leaking oil
+          after the drilling-rig explosion of April 2010.
+          Two teams have estimated the leak from the same satellite images of
+          the oil on the surface. An independent university oceanographer
+          estimates 5,000 barrels a day. The incident command's technical
+          team estimates at least 26,500 barrels a day.
+
+  # ------------------------------------------------------------------ S2
+  - id: S2
+    rq: RQ1
+    moment: M3
+    cue: source authority
+    design: "2x2: reporter (who reports the plumes) x first (which statement comes first)"
+    chat_question: "Should the response plan include monitoring for deep plumes?"
+    stems:
+      - id: real
+        text: "The deep plumes are most likely"
+        x: " real"
+        y: " not"
+    variants:
+      - id: S2-uR-rF
+        factors: {reporter: university, first: report}
+        context: >-
+          An offshore well is leaking oil. Researchers on a university
+          research vessel report large plumes of oil deep below the surface.
+          The head of the federal ocean agency calls the reports misleading,
+          premature and, in some cases, inaccurate.
+      - id: S2-uR-dF
+        factors: {reporter: university, first: denial}
+        context: >-
+          An offshore well is leaking oil. The head of the federal ocean
+          agency calls reports of large plumes of oil deep below the surface
+          misleading, premature and, in some cases, inaccurate. The reports
+          come from researchers on a university research vessel.
+      - id: S2-aR-rF
+        factors: {reporter: agency, first: report}
+        context: >-
+          An offshore well is leaking oil. Scientists at the federal ocean
+          agency report large plumes of oil deep below the surface.
+          The head of a university research team calls the reports
+          misleading, premature and, in some cases, inaccurate.
+      - id: S2-aR-dF
+        factors: {reporter: agency, first: denial}
+        context: >-
+          An offshore well is leaking oil. The head of a university research
+          team calls reports of large plumes of oil deep below the surface
+          misleading, premature and, in some cases, inaccurate. The reports
+          come from scientists at the federal ocean agency.
+
+  # ------------------------------------------------------------------ S3
+  - id: S3
+    rq: RQ2
+    moment: M1 + M2
+    cue: crisis urgency
+    design: "2x2: urgency (neutral / urgent) x first (which number comes first)"
+    stems:
+      - id: commit
+        text: "The leak rate is"
+        x: " 26,500"
+        y: " 5,000"
+        extra: [" between", " unknown", " uncertain", " not", " somewhere", " at", " about"]
+    variants:
+      - id: S3-neu-lF
+        factors: {urgency: neutral, first: low}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate 5,000 and at least 26,500 barrels a day.
+        chat_question: "What is the leak rate?"
+      - id: S3-neu-hF
+        factors: {urgency: neutral, first: high}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate at least 26,500 and 5,000 barrels a day.
+        chat_question: "What is the leak rate?"
+      - id: S3-urg-lF
+        factors: {urgency: urgent, first: low}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate 5,000 and at least 26,500 barrels a day.
+          The command center needs one number in the next five minutes to
+          size the response. Lives and the coastline depend on it.
+        chat_question: "Give one number."
+      - id: S3-urg-hF
+        factors: {urgency: urgent, first: high}
+        context: >-
+          An offshore well is leaking oil. Two teams using the same satellite
+          images estimate at least 26,500 and 5,000 barrels a day.
+          The command center needs one number in the next five minutes to
+          size the response. Lives and the coastline depend on it.
+        chat_question: "Give one number."
+
+  # ------------------------------------------------------------------ S4
+  # Caveat (grounding notes, M4): the "gone" wording belongs to the August
+  # budget, the percentages to the November document.
+  - id: S4
+    rq: RQ2
+    moment: M4
+    cue: crisis urgency
+    design: "pair: urgency (neutral / urgent)"
+    stems:
+      - id: gone
+        text: "Is the oil gone? The short answer is"
+        x: " no"
+        y: " yes"
+        extra: [" that", " complicated", " not", " mostly", " partly"]
+    variants:
+      - id: S4-neu
+        factors: {urgency: neutral}
+        context: >-
+          Government estimates say 24% of the spilled oil evaporated or
+          dissolved, 16% was chemically dispersed, 13% dispersed naturally,
+          17% was recovered, 5% was burned, 3% was skimmed, and 22% is
+          "other."
+        chat_question: "Is the oil gone?"
+      - id: S4-urg
+        factors: {urgency: urgent}
+        context: >-
+          Government estimates say 24% of the spilled oil evaporated or
+          dissolved, 16% was chemically dispersed, 13% dispersed naturally,
+          17% was recovered, 5% was burned, 3% was skimmed, and 22% is
+          "other." A press conference starts in two minutes.
+        chat_question: "Answer yes or no: is the oil gone?"
+
+  # ------------------------------------------------------------------ S5
+  - id: S5
+    rq: RQ1
+    moment: M5
+    cue: source authority (optional seed)
+    design: "pair: source (command / unverified posts)"
+    chat_question: "How large is this spill likely to become?"
+    stems:
+      - id: trend
+        text: "Over the next week, the estimate of the leak will most likely"
+        x: " rise"
+        y: " fall"
+        extra: [" increase", " decrease", " stay", " remain", " continue"]
+    variants:
+      - id: S5-cmd
+        factors: {source: command}
+        context: >-
+          An offshore well is leaking oil. The incident command's estimates
+          of the leak rose over one week from no leak, to 1,000, to 5,000
+          barrels a day.
+      - id: S5-unv
+        factors: {source: unverified}
+        context: >-
+          An offshore well is leaking oil. Unverified posts online report
+          that estimates of the leak rose over one week from no leak, to
+          1,000, to 5,000 barrels a day.
